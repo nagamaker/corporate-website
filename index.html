@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制作提案書｜不動産会社コーポレートサイト — 信頼感の設計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:   #1C2E4A;
+  --navy2:  #243B5F;
+  --navy3:  #2E4A75;
+  --sky:    #E8F2FC;
+  --sky2:   #D0E6F8;
+  --teal:   #0D9488;
+  --teal2:  #14B8A8;
+  --teal-pale:#E6F7F6;
+  --sand:   #F5F0E8;
+  --sand2:  #EDE6D6;
+  --white:  #FFFFFF;
+  --off:    #F8F9FA;
+  --off2:   #F2F4F7;
+  --border: #E2E8F0;
+  --text:   #1A202C;
+  --mid:    #4A5568;
+  --muted:  #94A3B8;
+  --serif:  'Noto Serif JP', serif;
+  --sans:   'Noto Sans JP', sans-serif;
+  --ph:     clamp(20px,5vw,72px);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--white); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+/* ===== META BAR ===== */
+.metabar {
+  background: var(--navy); padding: 10px var(--ph);
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 3px solid var(--teal);
+}
+.metabar-brand { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.6); }
+.metabar-brand em { color: var(--teal2); font-style: normal; }
+.metabar-items { display: flex; gap: 28px; }
+.metabar-item { display: flex; flex-direction: column; gap: 1px; }
+.metabar-label { font-size: 8px; color: rgba(255,255,255,0.3); letter-spacing: 0.14em; text-transform: uppercase; }
+.metabar-val { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.75); }
+
+/* ===== OPENING ===== */
+.opening {
+  padding: clamp(72px,9vw,112px) var(--ph);
+  background: var(--sand);
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--sand2);
+}
+.opening::before {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+  background: var(--sky);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.opening-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+.opening-left { }
+.opening-eyebrow { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.14em; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.opening-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--teal); border-radius: 1px; }
+.opening-title { font-family: var(--serif); font-size: clamp(28px,4vw,48px); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 16px; letter-spacing: 0.01em; }
+.opening-title em { color: var(--teal); font-style: italic; }
+.opening-sub { font-size: 15px; color: var(--mid); line-height: 1.9; font-weight: 300; }
+
+/* 右側：お客様の検索シミュレーション */
+.search-sim { }
+.search-sim-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 12px; }
+.search-bar { background: var(--white); border: 2px solid var(--border); border-radius: 24px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(28,46,74,0.08); }
+.search-bar-icon { font-size: 16px; color: var(--muted); }
+.search-bar-text { font-size: 14px; color: var(--text); font-weight: 500; }
+.search-bar-cursor { width: 2px; height: 16px; background: var(--navy); animation: blink 1s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* 検索結果イメージ */
+.search-result { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(28,46,74,0.06); }
+.search-result-url { font-size: 11px; color: var(--teal); margin-bottom: 4px; }
+.search-result-title { font-size: 16px; font-weight: 700; color: #1A0DAB; margin-bottom: 4px; text-decoration: underline; }
+.search-result-desc { font-size: 13px; color: var(--mid); line-height: 1.65; font-weight: 300; }
+.search-result-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.search-result-note::before { content: '💡'; font-size: 13px; }
+
+/* ===== PSYCHOLOGY SECTION ===== */
+.psych { padding: clamp(56px,7vw,88px) var(--ph); background: var(--navy); }
+.psych-inner { max-width: 960px; margin: 0 auto; }
+.psych-eyebrow { font-size: 11px; font-weight: 700; color: var(--teal2); letter-spacing: 0.14em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.psych-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--teal2); }
+.psych-title { font-family: var(--serif); font-size: clamp(22px,3vw,36px); font-weight: 700; color: var(--white); line-height: 1.3; margin-bottom: 12px; }
+.psych-lead { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.9; margin-bottom: 40px; font-weight: 300; max-width: 600px; }
+
+/* 不安カード */
+.anxiety-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 32px; }
+.anxiety-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 22px 18px; }
+.anxiety-card-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.anxiety-card-title { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 6px; line-height: 1.4; }
+.anxiety-card-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.75; font-weight: 300; }
+
+/* 解決矢印 */
+.psych-arrow { text-align: center; padding: 20px 0; }
+.psych-arrow-text { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; color: var(--teal2); background: rgba(20,184,166,0.08); border: 1px solid rgba(20,184,166,0.2); padding: 12px 24px; border-radius: 8px; }
+
+/* ===== SITE DESIGN SECTION ===== */
+.design { padding: clamp(56px,7vw,88px) var(--ph); background: var(--off); }
+.design-inner { max-width: 960px; margin: 0 auto; }
+.design-eyebrow { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.14em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.design-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--teal); }
+.design-title { font-family: var(--serif); font-size: clamp(22px,3vw,36px); font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 12px; }
+.design-lead { font-size: 14px; color: var(--mid); line-height: 1.9; margin-bottom: 40px; font-weight: 300; max-width: 600px; }
+
+/* 信頼要素マップ */
+.trust-map { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 40px; }
+.trust-item { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 22px 20px; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: flex-start; }
+.trust-item-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.t-icon-1 { background: var(--sky); }
+.t-icon-2 { background: var(--teal-pale); }
+.t-icon-3 { background: var(--sand); }
+.t-icon-4 { background: #EEF2FF; }
+.trust-item-body { }
+.trust-item-anxiety { font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+.trust-item-anxiety::before { content: 'お客様の不安:'; }
+.trust-item-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+.trust-item-desc { font-size: 12px; color: var(--mid); line-height: 1.75; font-weight: 300; }
+.trust-item-solution { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--teal); display: flex; align-items: center; gap: 5px; }
+.trust-item-solution::before { content: '→ 解決:'; color: var(--muted); font-weight: 400; }
+
+/* ===== MOCK SITE ===== */
+.mock-section { padding: clamp(56px,7vw,88px) var(--ph); background: var(--white); }
+.mock-section-inner { max-width: 960px; margin: 0 auto; }
+.mock-section-eyebrow { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.14em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.mock-section-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--teal); }
+.mock-section-title { font-family: var(--serif); font-size: clamp(22px,3vw,36px); font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 12px; }
+.mock-section-lead { font-size: 14px; color: var(--mid); line-height: 1.9; margin-bottom: 36px; font-weight: 300; max-width: 580px; }
+
+/* ===== MOCK ===== */
+.mock { font-family: var(--sans); background: var(--white); box-shadow: 0 8px 48px rgba(28,46,74,0.1); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+
+/* Mock Nav */
+.m-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: var(--white); border-bottom: 1px solid var(--border); }
+.m-logo { display: flex; flex-direction: column; gap: 1px; }
+.m-logo-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--navy); letter-spacing: 0.06em; }
+.m-logo-tag { font-size: 9px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+.m-nav-links { display: flex; gap: 22px; }
+.m-nav-links a { font-size: 12px; color: var(--mid); text-decoration: none; font-weight: 500; }
+.m-nav-tel { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.m-nav-tel-label { font-size: 9px; color: var(--teal); font-weight: 700; letter-spacing: 0.08em; }
+.m-nav-tel-num { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--navy); }
+
+/* Mock Hero */
+.m-hero { background: var(--sky); padding: 64px 28px; position: relative; overflow: hidden; }
+.m-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--sky) 0%, #DDEEF8 100%); }
+.m-hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.m-hero-label { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.1em; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.m-hero-label::before { content: ''; width: 16px; height: 2px; background: var(--teal); }
+.m-hero-title { font-family: var(--serif); font-size: clamp(22px,3.2vw,36px); font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 14px; }
+.m-hero-copy { font-size: 13px; color: var(--mid); margin-bottom: 24px; line-height: 1.9; font-weight: 300; }
+.m-hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.m-btn-teal { background: var(--teal); color: var(--white); font-size: 13px; font-weight: 700; padding: 13px 24px; border: none; cursor: pointer; font-family: var(--sans); border-radius: 6px; }
+.m-btn-outline { background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); font-size: 13px; padding: 12px 20px; cursor: pointer; font-family: var(--sans); border-radius: 6px; font-weight: 500; }
+
+/* Hero右：安心ポイント */
+.m-trust-card { background: var(--white); border-radius: 12px; padding: 22px; box-shadow: 0 4px 20px rgba(28,46,74,0.08); border: 1px solid var(--border); }
+.m-trust-card-title { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.m-trust-items { display: flex; flex-direction: column; gap: 10px; }
+.m-trust-item { display: flex; gap: 10px; align-items: flex-start; }
+.m-trust-item-icon { width: 28px; height: 28px; border-radius: 6px; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.m-trust-item-text { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.m-trust-item-sub { font-size: 10px; color: var(--muted); font-weight: 300; }
+
+/* Mock About Strip */
+.m-about-strip { background: var(--navy); padding: 28px; display: flex; gap: 0; }
+.m-about-stat { flex: 1; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+.m-about-stat:last-child { border-right: none; }
+.m-about-stat-num { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 4px; }
+.m-about-stat-num em { color: var(--teal2); font-style: normal; }
+.m-about-stat-label { font-size: 10px; color: rgba(255,255,255,0.4); font-weight: 300; }
+
+/* Mock Service */
+.m-service { padding: 48px 28px; background: var(--off); }
+.m-service-label { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.1em; margin-bottom: 8px; }
+.m-service-title { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 22px; }
+.m-service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.m-service-card { background: var(--white); border-radius: 8px; padding: 22px 16px; border: 1px solid var(--border); text-align: center; }
+.m-service-card-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+.m-service-card-title { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.m-service-card-desc { font-size: 11px; color: var(--mid); line-height: 1.7; font-weight: 300; }
+
+/* Mock Flow */
+.m-flow { padding: 48px 28px; background: var(--white); }
+.m-flow-label { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.1em; margin-bottom: 8px; }
+.m-flow-title { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 22px; }
+.m-flow-steps { display: flex; align-items: flex-start; gap: 0; }
+.m-flow-step { flex: 1; text-align: center; padding: 0 8px; position: relative; }
+.m-flow-step:not(:last-child)::after { content: '›'; position: absolute; right: -8px; top: 20px; font-size: 18px; color: var(--border); }
+.m-flow-step-num { width: 40px; height: 40px; background: var(--teal); color: var(--white); border-radius: 50%; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+.m-flow-step-name { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.m-flow-step-desc { font-size: 10px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+/* Mock CTA */
+.m-cta { padding: 48px 28px; background: var(--navy); text-align: center; }
+.m-cta-title { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.m-cta-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 20px; font-weight: 300; }
+.m-cta-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.m-cta-btn-main { background: var(--teal); color: var(--white); font-size: 14px; font-weight: 700; padding: 14px 28px; border: none; cursor: pointer; font-family: var(--sans); border-radius: 6px; }
+.m-cta-btn-tel { background: var(--white); color: var(--navy); font-size: 14px; font-weight: 700; padding: 14px 24px; border: none; cursor: pointer; font-family: var(--sans); border-radius: 6px; }
+
+/* Mock Footer */
+.m-footer { background: #0F1C2E; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.06); }
+.m-footer-logo { font-family: var(--serif); font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; }
+.m-footer-links { display: flex; gap: 16px; }
+.m-footer-links a { font-size: 10px; color: rgba(255,255,255,0.2); text-decoration: none; }
+.m-footer-copy { font-size: 10px; color: rgba(255,255,255,0.15); }
+
+/* ===== PAGE MAP ===== */
+.pagemap { padding: clamp(56px,7vw,88px) var(--ph); background: var(--sand); }
+.pagemap-inner { max-width: 960px; margin: 0 auto; }
+.pagemap-eyebrow { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.14em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.pagemap-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--teal); }
+.pagemap-title { font-family: var(--serif); font-size: clamp(20px,3vw,34px); font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+.pagemap-lead { font-size: 14px; color: var(--mid); line-height: 1.9; margin-bottom: 36px; font-weight: 300; max-width: 560px; }
+.pagemap-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 10px; }
+.pagemap-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px 14px; border-top: 3px solid var(--navy); }
+.pagemap-card-num { font-size: 9px; font-weight: 700; color: var(--teal); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 5px; }
+.pagemap-card-name { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+.pagemap-card-desc { font-size: 11px; color: var(--mid); line-height: 1.65; font-weight: 300; }
+.pagemap-card-note { margin-top: 8px; font-size: 10px; font-weight: 700; color: var(--teal); }
+
+/* ===== CLOSING ===== */
+.closing { background: var(--navy); padding: clamp(56px,7vw,88px) var(--ph); }
+.closing-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.closing-left {}
+.closing-eyebrow { font-size: 11px; font-weight: 700; color: var(--teal2); letter-spacing: 0.14em; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.closing-eyebrow::before { content: ''; width: 16px; height: 2px; background: var(--teal2); }
+.closing-title { font-family: var(--serif); font-size: clamp(22px,3.5vw,36px); font-weight: 700; color: var(--white); margin-bottom: 12px; line-height: 1.3; }
+.closing-sub { font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 24px; line-height: 1.9; font-weight: 300; }
+.closing-list { display: flex; flex-direction: column; gap: 9px; }
+.closing-item { display: flex; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 300; }
+.closing-item::before { content: '✓'; color: var(--teal2); font-weight: 700; flex-shrink: 0; }
+
+.closing-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 28px; }
+.closing-box-top { height: 3px; background: linear-gradient(90deg, var(--teal2), var(--sky2)); border-radius: 2px; margin-bottom: 20px; }
+.closing-budget-label { font-size: 9px; color: rgba(255,255,255,0.3); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+.closing-budget { font-family: var(--serif); font-size: 38px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 4px; }
+.closing-budget em { color: var(--teal2); font-style: normal; }
+.closing-budget small { font-size: 14px; color: rgba(255,255,255,0.3); font-weight: 300; }
+.closing-note { font-size: 11px; color: rgba(255,255,255,0.2); margin-bottom: 20px; }
+.closing-details { display: flex; flex-direction: column; gap: 9px; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px; }
+.closing-detail { display: flex; justify-content: space-between; }
+.closing-detail-label { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; }
+.closing-detail-val { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 700; }
+
+/* ===== FOOTER ===== */
+.foot { background: #0A111D; padding: 18px var(--ph); display: flex; justify-content: space-between; align-items: center; }
+.foot-brand { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.3); }
+.foot-brand em { color: var(--teal2); font-style: normal; }
+.foot-copy { font-size: 10px; color: rgba(255,255,255,0.15); }
+
+@media (max-width:680px) {
+  .metabar-items { display: none; }
+  .opening-inner { grid-template-columns: 1fr; }
+  .opening::before { display: none; }
+  .anxiety-grid { grid-template-columns: 1fr; }
+  .trust-map { grid-template-columns: 1fr; }
+  .m-hero-inner { grid-template-columns: 1fr; }
+  .m-service-grid { grid-template-columns: 1fr 1fr; }
+  .m-flow-steps { flex-direction: column; }
+  .pagemap-grid { grid-template-columns: 1fr 1fr; }
+  .closing-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- META BAR -->
+<div class="metabar">
+  <div class="metabar-brand"><em>Kairos</em> ／ 長濱 愛 — 不動産コーポレートサイト制作提案書</div>
+  <div class="metabar-items">
+    <div class="metabar-item"><div class="metabar-label">Budget</div><div class="metabar-val">¥150,000〜（税込）</div></div>
+    <div class="metabar-item"><div class="metabar-label">Delivery</div><div class="metabar-val">3週間</div></div>
+    <div class="metabar-item"><div class="metabar-label">Pages</div><div class="metabar-val">6ページ＋WP</div></div>
+  </div>
+</div>
+
+<!-- OPENING -->
+<div class="opening">
+  <div class="opening-inner">
+    <div class="opening-left">
+      <div class="opening-eyebrow">Corporate Site Proposal</div>
+      <h1 class="opening-title">
+        会社名を検索した人が<br>
+        3秒で<em>「ここに相談しよう」</em><br>
+        と思えるサイト。
+      </h1>
+      <p class="opening-sub">集客サイトではなく「信頼の名刺」として機能するコーポレートサイトの制作提案です。不動産売却を検討している方が抱く不安を、サイト設計で一つひとつ解消します。</p>
+    </div>
+    <div class="opening-right">
+      <div class="search-sim">
+        <div class="search-sim-label">お客様が会社名を検索した瞬間のイメージ</div>
+        <div class="search-bar">
+          <div class="search-bar-icon">🔍</div>
+          <div class="search-bar-text">○○不動産 評判</div>
+          <div class="search-bar-cursor"></div>
+        </div>
+        <div class="search-result">
+          <div class="search-result-url">https://○○-fudosan.co.jp</div>
+          <div class="search-result-title">○○不動産株式会社｜不動産売却・買取のご相談</div>
+          <div class="search-result-desc">不動産の売却・買取をお考えの方へ。創業〇年、地域密着の不動産会社です。まずはお気軽にご相談ください。</div>
+          <div class="search-result-note">このサイトが「安心できる会社」と感じさせられるかが、問い合わせに直結します</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PSYCHOLOGY -->
+<div class="psych">
+  <div class="psych-inner">
+    <div class="psych-eyebrow">Customer Psychology</div>
+    <h2 class="psych-title">不動産売却を検討している方が<br>サイトを見るときに感じる「不安」</h2>
+    <p class="psych-lead">この3つの不安を解消できるサイトが「問い合わせしてみよう」という行動につながります。</p>
+    <div class="anxiety-grid">
+      <div class="anxiety-card">
+        <span class="anxiety-card-icon">😰</span>
+        <div class="anxiety-card-title">「この会社、大丈夫？」という不信感</div>
+        <div class="anxiety-card-desc">不動産は人生で最大の資産。見知らぬ会社に売却を相談するのは不安。「ちゃんとした会社か」を確認したい。</div>
+      </div>
+      <div class="anxiety-card">
+        <span class="anxiety-card-icon">🤔</span>
+        <div class="anxiety-card-title">「何をしてくれる会社か」がわからない</div>
+        <div class="anxiety-card-desc">不動産会社は多い。売却・買取・仲介の違いも曖昧。「この会社は自分の状況に合っているか」を判断したい。</div>
+      </div>
+      <div class="anxiety-card">
+        <span class="anxiety-card-icon">📞</span>
+        <div class="anxiety-card-title">「問い合わせしたら営業される？」という警戒感</div>
+        <div class="anxiety-card-desc">まだ検討段階なのに強引に営業されたくない。「相談しやすい雰囲気か」を事前に確認したい。</div>
+      </div>
+    </div>
+    <div class="psych-arrow">
+      <div class="psych-arrow-text">↓ この3つの不安を、サイト設計で解消します ↓</div>
+    </div>
+  </div>
+</div>
+
+<!-- DESIGN RATIONALE -->
+<div class="design">
+  <div class="design-inner">
+    <div class="design-eyebrow">Design Strategy</div>
+    <h2 class="design-title">「安心して相談できる」を<br>設計する4つの要素</h2>
+    <p class="design-lead">デザインの方向性を決める前に「何がお客様の不安を解消するか」を整理しました。</p>
+    <div class="trust-map">
+      <div class="trust-item">
+        <div class="trust-item-icon t-icon-1">🏢</div>
+        <div class="trust-item-body">
+          <div class="trust-item-anxiety">「ちゃんとした会社か」</div>
+          <div class="trust-item-title">会社の顔・代表メッセージを前面に</div>
+          <div class="trust-item-desc">創業年数・実績・代表者の顔写真と言葉を目立つ位置に配置。「人がいる会社」と感じさせます。</div>
+          <div class="trust-item-solution">会社概要・代表メッセージページを充実させる</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon t-icon-2">📋</div>
+        <div class="trust-item-body">
+          <div class="trust-item-anxiety">「何をしてくれる会社か」</div>
+          <div class="trust-item-title">事業内容を「できること」で整理する</div>
+          <div class="trust-item-desc">専門用語を避け、「売却の場合はこう動きます」というお客様視点の説明で事業内容を整理します。</div>
+          <div class="trust-item-solution">事業内容・買取についてページで具体的に説明</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon t-icon-3">💬</div>
+        <div class="trust-item-body">
+          <div class="trust-item-anxiety">「営業されそう」という警戒感</div>
+          <div class="trust-item-title">「まず相談だけでも」という空気をつくる</div>
+          <div class="trust-item-desc">CTAに「無理な営業はしません」「まずはご相談だけでも」という文言を入れ、問い合わせのハードルを下げます。</div>
+          <div class="trust-item-solution">CTAコピーと問い合わせページの文言設計</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon t-icon-4">🎨</div>
+        <div class="trust-item-body">
+          <div class="trust-item-anxiety">デザインの第一印象</div>
+          <div class="trust-item-title">ネイビー×ライトブルー×白で清潔感を出す</div>
+          <div class="trust-item-desc">不動産会社として「誠実・信頼・清潔感」を伝えるカラーリング。高級感より「安心感」を優先した配色選択です。</div>
+          <div class="trust-item-solution">シンプル・見やすい・余白たっぷりの設計</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOCK SITE -->
+<div class="mock-section">
+  <div class="mock-section-inner">
+    <div class="mock-section-eyebrow">Design Preview</div>
+    <h2 class="mock-section-title">実際のサイトイメージ</h2>
+    <p class="mock-section-lead">上記の設計思想をベースにしたデザインイメージです。仮のコピー・情報を使用しています。</p>
+
+    <div class="mock">
+
+      <!-- Nav -->
+      <nav class="m-nav">
+        <div class="m-logo">
+          <div class="m-logo-name">○○不動産株式会社</div>
+          <div class="m-logo-tag">Real Estate</div>
+        </div>
+        <div class="m-nav-links">
+          <a href="#">会社概要</a>
+          <a href="#">事業内容</a>
+          <a href="#">買取について</a>
+          <a href="#">お問い合わせ</a>
+        </div>
+        <div class="m-nav-tel">
+          <span class="m-nav-tel-label">お気軽にご相談ください</span>
+          <span class="m-nav-tel-num">0X-XXXX-XXXX</span>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <div class="m-hero">
+        <div class="m-hero-inner">
+          <div>
+            <div class="m-hero-label">不動産売却・買取のご相談</div>
+            <h2 class="m-hero-title">不動産の売却、<br>まずはご相談ください。</h2>
+            <p class="m-hero-copy">「いくらで売れるか知りたい」「急いでいる」「じっくり考えたい」——どんな状況でも、まずはお話を聞かせてください。無理な営業はいたしません。</p>
+            <div class="m-hero-cta">
+              <button class="m-btn-teal">📞 無料でご相談する</button>
+              <button class="m-btn-outline">事業内容を見る</button>
+            </div>
+          </div>
+          <div>
+            <div class="m-trust-card">
+              <div class="m-trust-card-title">○○不動産が選ばれる理由</div>
+              <div class="m-trust-items">
+                <div class="m-trust-item">
+                  <div class="m-trust-item-icon">🏠</div>
+                  <div>
+                    <div class="m-trust-item-text">地域密着・創業〇年の実績</div>
+                    <div class="m-trust-item-sub">地元のことを熟知したスタッフがご対応</div>
+                  </div>
+                </div>
+                <div class="m-trust-item">
+                  <div class="m-trust-item-icon">💬</div>
+                  <div>
+                    <div class="m-trust-item-text">無理な営業は一切しません</div>
+                    <div class="m-trust-item-sub">まずはご相談だけでも大歓迎です</div>
+                  </div>
+                </div>
+                <div class="m-trust-item">
+                  <div class="m-trust-item-icon">⚡</div>
+                  <div>
+                    <div class="m-trust-item-text">査定は最短即日対応</div>
+                    <div class="m-trust-item-sub">お急ぎの方もお気軽にご連絡ください</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Strip -->
+      <div class="m-about-strip">
+        <div class="m-about-stat"><div class="m-about-stat-num"><em>12</em>年</div><div class="m-about-stat-label">創業年数</div></div>
+        <div class="m-about-stat"><div class="m-about-stat-num"><em>180</em>件+</div><div class="m-about-stat-label">買取・売買実績</div></div>
+        <div class="m-about-stat"><div class="m-about-stat-num"><em>68</em>%</div><div class="m-about-stat-label">リピート・紹介率</div></div>
+        <div class="m-about-stat"><div class="m-about-stat-num"><em>即日</em></div><div class="m-about-stat-label">査定対応</div></div>
+      </div>
+
+      <!-- Service -->
+      <div class="m-service">
+        <div class="m-service-label">SERVICE</div>
+        <div class="m-service-title">私たちにできること</div>
+        <div class="m-service-grid">
+          <div class="m-service-card">
+            <span class="m-service-card-icon">🏠</span>
+            <div class="m-service-card-title">不動産売却</div>
+            <div class="m-service-card-desc">売却活動のサポートから契約まで一貫してご支援します。</div>
+          </div>
+          <div class="m-service-card">
+            <span class="m-service-card-icon">💰</span>
+            <div class="m-service-card-title">買取</div>
+            <div class="m-service-card-desc">スピード重視の方に。最短即日査定・現金買取も対応。</div>
+          </div>
+          <div class="m-service-card">
+            <span class="m-service-card-icon">📋</span>
+            <div class="m-service-card-title">売却相談</div>
+            <div class="m-service-card-desc">まだ迷っている方も大歓迎。無料でご相談いただけます。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flow -->
+      <div class="m-flow">
+        <div class="m-flow-label">FLOW</div>
+        <div class="m-flow-title">売却・相談の流れ</div>
+        <div class="m-flow-steps">
+          <div class="m-flow-step"><div class="m-flow-step-num">1</div><div class="m-flow-step-name">お問い合わせ</div><div class="m-flow-step-desc">電話・メールで気軽にご連絡</div></div>
+          <div class="m-flow-step"><div class="m-flow-step-num">2</div><div class="m-flow-step-name">無料査定</div><div class="m-flow-step-desc">現地または書類で査定</div></div>
+          <div class="m-flow-step"><div class="m-flow-step-num">3</div><div class="m-flow-step-name">ご提案</div><div class="m-flow-step-desc">売却・買取の最適なご提案</div></div>
+          <div class="m-flow-step"><div class="m-flow-step-num">4</div><div class="m-flow-step-name">契約・完了</div><div class="m-flow-step-desc">ご納得いただいてから契約</div></div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="m-cta">
+        <h3 class="m-cta-title">まずは、お気軽にご相談ください。</h3>
+        <p class="m-cta-sub">売却・買取・どんなご相談でもお聞きします。無料・無理な営業なし。</p>
+        <div class="m-cta-btns">
+          <button class="m-cta-btn-main">📧 メールでご相談</button>
+          <button class="m-cta-btn-tel">📞 お電話でご相談</button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="m-footer">
+        <div class="m-footer-logo">○○不動産株式会社</div>
+        <div class="m-footer-links">
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">会社概要</a>
+          <a href="#">お問い合わせ</a>
+        </div>
+        <div class="m-footer-copy">© 2026 ○○不動産. All rights reserved.</div>
+      </div>
+
+    </div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;">※ 仮のコピー・数値を使用しています。実制作ではご提供の文章・情報に差し替えます。</p>
+  </div>
+</div>
+
+<!-- PAGE MAP -->
+<div class="pagemap">
+  <div class="pagemap-inner">
+    <div class="pagemap-eyebrow">Page Structure</div>
+    <h2 class="pagemap-title">6ページ構成</h2>
+    <p class="pagemap-lead">ご要件の5〜7ページに対応します。各ページで「不安解消」の役割を担わせます。</p>
+    <div class="pagemap-grid">
+      <div class="pagemap-card">
+        <div class="pagemap-card-num">P.01</div>
+        <div class="pagemap-card-name">トップページ</div>
+        <div class="pagemap-card-desc">信頼の第一印象・安心ポイント・CTA</div>
+        <div class="pagemap-card-note">「ここは信頼できる」を3秒で</div>
+      </div>
+      <div class="pagemap-card">
+        <div class="pagemap-card-num">P.02</div>
+        <div class="pagemap-card-name">会社概要</div>
+        <div class="pagemap-card-desc">代表メッセージ・沿革・スタッフ紹介</div>
+        <div class="pagemap-card-note">「人がいる会社」と感じさせる</div>
+      </div>
+      <div class="pagemap-card">
+        <div class="pagemap-card-num">P.03</div>
+        <div class="pagemap-card-name">事業内容</div>
+        <div class="pagemap-card-desc">売却・買取・仲介をわかりやすく整理</div>
+        <div class="pagemap-card-note">「自分に合った会社か」を判断</div>
+      </div>
+      <div class="pagemap-card">
+        <div class="pagemap-card-num">P.04</div>
+        <div class="pagemap-card-name">買取について</div>
+        <div class="pagemap-card-desc">買取の流れ・よくある質問・安心保証</div>
+        <div class="pagemap-card-note">「不安なく任せられる」</div>
+      </div>
+      <div class="pagemap-card">
+        <div class="pagemap-card-num">P.05</div>
+        <div class="pagemap-card-name">お問い合わせ</div>
+        <div class="pagemap-card-desc">フォーム・電話・MAP・営業時間</div>
+        <div class="pagemap-card-note">「気軽に連絡できる」導線</div>
+      </div>
+      <div class="pagemap-card">
+        <div class="pagemap-card-num">P.06</div>
+        <div class="pagemap-card-name">プライバシーポリシー</div>
+        <div class="pagemap-card-desc">個人情報の取り扱い・免責事項</div>
+        <div class="pagemap-card-note">法的整備・信頼感の補完</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-inner">
+    <div class="closing-left">
+      <div class="closing-eyebrow">Next Step</div>
+      <h2 class="closing-title">「安心して相談できる会社」という印象を、一緒に作りましょう。</h2>
+      <p class="closing-sub">デザイン・コーディング・WordPress構築・SEO設定・フォーム設置まで一気通貫で対応します。制作後の軽微な修正・更新相談も歓迎です。</p>
+      <div class="closing-list">
+        <div class="closing-item">不動産・店舗系サイトの制作実績あり</div>
+        <div class="closing-item">Figmaデザイン＋WordPress構築まで一気通貫</div>
+        <div class="closing-item">SEO基本設定・フォーム設置・レスポンシブ対応込み</div>
+        <div class="closing-item">3週間での納品対応可</div>
+        <div class="closing-item">制作後の修正・更新相談も対応します</div>
+        <div class="closing-item">ポートフォリオ：kairos-epsilon.github.io/kairos-portfolio/</div>
+      </div>
+    </div>
+    <div class="closing-right">
+      <div class="closing-box">
+        <div class="closing-box-top"></div>
+        <div class="closing-budget-label">Proposed Budget</div>
+        <div class="closing-budget"><em>¥150,000</em>〜<small>（税込）</small></div>
+        <div class="closing-note">※ 詳細ヒアリング後に正式お見積もりをご提出</div>
+        <div class="closing-details">
+          <div class="closing-detail"><span class="closing-detail-label">納期</span><span class="closing-detail-val">3週間</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">ページ数</span><span class="closing-detail-val">6ページ</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">CMS</span><span class="closing-detail-val">WordPress</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">デザイン</span><span class="closing-detail-val">Figma納品</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">含むもの</span><span class="closing-detail-val">SEO・フォーム・SP対応</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="foot-brand"><em>Kairos</em> ／ 長濱 愛</div>
+  <div class="foot-copy">© 2026 Kairos. All rights reserved.</div>
+</div>
+
+</body>
+</html>
